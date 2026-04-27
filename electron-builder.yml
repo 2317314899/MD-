@@ -1,0 +1,42 @@
+appId: com.mdviewer.app
+productName: MD文件查看器
+copyright: Copyright © 2026
+
+directories:
+  buildResources: resources
+  output: dist
+
+files:
+  - out/**/*
+  - "!node_modules"
+
+win:
+  icon: resources/icon.png
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-Setup.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  installerHeaderIcon: resources/icon.ico
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: MD文件查看器
+  language: 2052
+
+fileAssociations:
+  - ext: md
+    name: Markdown File
+    description: Markdown 文件
+    icon: resources/icon.ico
+  - ext: markdown
+    name: Markdown File
+    description: Markdown 文件
+    icon: resources/icon.ico
